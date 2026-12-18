@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trợ lý tiếp cận dự án</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f3;--panel:#fff;--text:#1f2328;--muted:#6b7280;--line:#e2e0da;--accent:#2f6fed;--accent-t:#fff;--soft:#eaf0fe;--danger:#c2362b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--panel:#212326;--text:#e8e8e6;--muted:#9aa0a6;--line:#34373b;--accent:#6b9bff;--accent-t:#0e1116;--soft:#26324d;--danger:#ff7b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--panel:#212326;--text:#e8e8e6;--muted:#9aa0a6;--line:#34373b;--accent:#6b9bff;--accent-t:#0e1116;--soft:#26324d;--danger:#ff7b70;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 20px 4px;max-width:1280px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;max-width:1280px;margin:auto;padding:16px 20px 40px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{resize:vertical;min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.danger{color:var(--danger)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.item.edit{border-color:var(--accent)}
+.item .top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.badge{font-size:11.5px;background:var(--soft);color:var(--accent);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.item b{word-break:break-word}
+.item .ex{color:var(--muted);font-size:12.5px;margin-top:4px;white-space:pre-wrap;word-break:break-word;max-height:3.2em;overflow:hidden}
+.item button{padding:3px 9px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{margin:0;color:var(--text);font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;background:var(--bg)}
+.chips input{display:none}
+.chips label.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+#out{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;min-height:60px;overflow-wrap:anywhere}
+#out h2,#out h3,#out h4,#out h5{margin:16px 0 6px}
+#out pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+#out code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--bg);padding:1px 4px;border-radius:4px}
+#out pre code{background:none;padding:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top;font-size:13.5px}
+th{background:var(--bg)}
+.warn{color:var(--danger);font-size:13px;margin-top:8px}
+.status{color:var(--muted);font-size:13px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;min-width:0}.card h3{margin:0 0 4px;font-size:15px}.tree ul{margin:2px 0;padding-left:18px}.tree{max-height:420px;overflow:auto;font-size:13.5px}.tw{overflow:auto;max-height:420px}.card ol{margin:6px 0;padding-left:20px;font-size:13px}table{border-collapse:collapse;margin:8px 0}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top;font-size:13px}th{background:var(--bg)}.draft{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px}.draft .hd{display:flex;gap:8px;margin-bottom:8px}.draft textarea{min-height:90px}.tchip{background:var(--soft);color:var(--accent);border-radius:99px;padding:2px 4px 2px 10px;font-size:13px}.tchip button{border:0;background:none;color:inherit;padding:0 6px;font-size:15px}</style>
+</head>
+<body>
+<header>
+  <h1>🧭 Trợ lý tiếp cận dự án</h1>
+  <p>Nhập những gì bạn đang có (code, test case, hướng dẫn, trang test…), AI sẽ giúp dựng bức tranh tổng thể và chuẩn hóa thành tài liệu.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Thông tin đầu vào <span class="status" id="count"></span></h2>
+    <div id="form">
+      <div id="drafts"></div>
+      <div class="row">
+        <button id="addRow">+ Thêm dòng nhập</button>
+        <button id="pick">Tải nhiều file…</button>
+        <input type="file" id="file" multiple hidden accept=".txt,.md,.csv,.json,.xml,.yml,.yaml,.js,.ts,.tsx,.jsx,.java,.py,.cs,.php,.sql,.html,.css,.log,.feature">
+      </div>
+      <div class="row">
+        <button class="primary" id="save">Lưu tất cả</button>
+        <button id="cancel" hidden>Hủy sửa</button>
+      </div>
+      <label for="newType">Loại thông tin tùy chỉnh</label>
+      <div class="row" style="margin-top:0"><input id="newType" placeholder="Ví dụ: Hợp đồng API, Email khách hàng" style="flex:1"><button id="addType">Thêm loại</button></div>
+      <div class="row" id="customTypes" hidden></div>
+      <div class="hint">Mỗi dòng nhập có loại riêng, bạn có thể điền nhiều dòng thuộc nhiều loại khác nhau rồi bấm <b>Lưu tất cả</b> một lần. File tải lên sẽ thành các dòng nhập để bạn chỉnh loại trước khi lưu. AI không tự mở được URL hay đăng nhập trang test: với trang test, hãy dán mô tả màn hình, các bước thao tác hoặc kết quả quan sát được. Dữ liệu được lưu trong trình duyệt này.</div>
+      <div class="warn" id="formWarn"></div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <h2>2. Kết quả từ AI</h2>
+    <label for="apiKey">Anthropic API key (mỗi người dùng key của mình)</label>
+    <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
+    <div class="row" style="margin-top:6px"><label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" id="remember" style="width:auto"> Ghi nhớ key trên trình duyệt này</label></div>
+    <label for="model">Model</label>
+    <input id="model" value="claude-sonnet-5-5">
+    <div class="hint">Key chỉ lưu trong trình duyệt của bạn và được gửi thẳng tới Anthropic, không qua máy chủ nào khác. Lấy key tại console.anthropic.com (cần nạp credit API, tách biệt với gói Claude.ai).</div>
+    <label>Chọn tài liệu cần tạo</label>
+    <div class="chips" id="chips"></div>
+    <label for="extra">Yêu cầu bổ sung (tùy chọn)</label>
+    <input id="extra" placeholder="Ví dụ: tập trung module báo cáo, chỉ luồng của vai trò Admin">
+    <div class="row">
+      <button class="primary" id="go">Tạo bằng AI</button>
+      <button id="stop" hidden>Dừng</button>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="warn" id="goWarn"></div>
+    <div id="results"><div class="hint">Kết quả sẽ hiển thị ở đây, mỗi tài liệu một khối kèm nút tải về.</div></div>
+    <div class="hint">File XMind (.xmind) mở được bằng XMind 2020 trở lên; nếu không mở được, dùng file outline <code>.md</code> và chọn File → Import → Markdown trong XMind. Nội dung do AI suy luận từ dữ liệu bạn cung cấp, hãy đối chiếu với hệ thống thật và xác nhận với BA/Dev. Mục có tiền tố [?] là suy luận chưa xác nhận.</div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const KEY="onb-sources-v1", CAP=120000;
+let items=[],editId=null,ctl=null,sample=null,dls=null;
+const $=id=>document.getElementById(id);
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function renderList(){
+ $("count").textContent=items.length?"("+items.length+" mục)":"";
+ const box=$("list");box.textContent="";
+ if(!items.length){const p=document.createElement("div");p.className="hint";p.textContent="Chưa có thông tin nào. Hãy thêm ít nhất một mục ở trên.";box.appendChild(p);return}
+ items.forEach(it=>{
+  const d=document.createElement("div");d.className="item"+(it.id===editId?" edit":"");
+  const top=document.createElement("div");top.className="top";
+  const left=document.createElement("div");
+  const bd=document.createElement("span");bd.className="badge";bd.textContent=it.type;
+  const nm=document.createElement("b");nm.textContent=" "+it.name;
+  const sz=document.createElement("span");sz.className="status";sz.textContent=" · "+it.content.length.toLocaleString("vi-VN")+" ký tự";
+  left.append(bd,nm,sz);
+  const act=document.createElement("div");act.className="row";act.style.margin="0";
+  const be=document.createElement("button");be.textContent="Sửa";be.onclick=()=>startEdit(it.id);
+  const bx=document.createElement("button");bx.className="danger";bx.textContent="Xóa";
+  let armed=false,t;bx.onclick=()=>{if(!armed){armed=true;bx.textContent="Xác nhận xóa?";t=setTimeout(()=>{armed=false;bx.textContent="Xóa"},3000)}else{clearTimeout(t);items=items.filter(x=>x.id!==it.id);if(editId===it.id)resetForm();persist();renderList()}};
+  act.append(be,bx);top.append(left,act);
+  const ex=document.createElement("div");ex.className="ex";ex.textContent=it.content.slice(0,240);
+  d.append(top,ex);box.appendChild(d)});
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function fillSel(sel,cur){sel.textContent="";types.forEach(t=>{const o=document.createElement("option");o.textContent=t;sel.appendChild(o)});if(types.includes(cur))sel.value=cur}
+function addDraft(d){d=d||{};const el=document.createElement("div");el.className="draft";
+ const hd=document.createElement("div");hd.className="hd";
+ const sel=document.createElement("select");sel.className="dt";sel.style.flex="0 0 40%";fillSel(sel,d.type);
+ const nm=document.createElement("input");nm.className="dn";nm.placeholder="Tên / nguồn (vd: module Thanh toán, URL trang test)";nm.value=d.name||"";
+ const rm=document.createElement("button");rm.textContent="✕";rm.title="Bỏ dòng này";rm.onclick=()=>{el.remove();if(!$("drafts").children.length)addDraft()};
+ hd.append(sel,nm,rm);
+ const ta=document.createElement("textarea");ta.className="dc";ta.placeholder="Dán code, cấu trúc thư mục, test case, các bước thao tác, mô tả màn hình, URL kèm ghi chú…";ta.value=d.content||"";
+ el.append(hd,ta);$("drafts").appendChild(el);return el}
+function resetForm(){editId=null;$("drafts").textContent="";addDraft();$("save").textContent="Lưu tất cả";$("cancel").hidden=true;$("addRow").hidden=false;$("pick").hidden=false;$("formWarn").textContent=""}
+function startEdit(id){const it=items.find(x=>x.id===id);if(!it)return;editId=id;$("drafts").textContent="";addDraft(it);$("save").textContent="Lưu thay đổi";$("cancel").hidden=false;$("addRow").hidden=true;$("pick").hidden=true;$("formWarn").textContent="";renderList();$("form").scrollIntoView({block:"nearest"})}
+$("addRow").onclick=()=>{addDraft().querySelector(".dn").focus()};
+$("save").onclick=()=>{
+ const rows=[...$("drafts").children];let bad=0,saved=0;
+ rows.forEach(r=>{const type=r.querySelector(".dt").value,name=r.querySelector(".dn").value.trim(),content=r.querySelector(".dc").value.trim();
+  if(!name&&!content){if(!editId&&rows.length>1)r.remove();return}
+  if(!name||!content){bad++;r.style.borderColor="var(--danger)";return}
+  r.style.borderColor="";
+  if(editId){const it=items.find(x=>x.id===editId);if(it){it.type=type;it.name=name;it.content=content}}
+  else{items.push({id:uid(),type,name,content});r.remove()}
+  saved++});
+ persist();
+ if(editId&&!bad&&saved){resetForm();renderList();return}
+ if(!$("drafts").children.length)addDraft();
+ $("formWarn").textContent=bad?bad+" dòng thiếu tên hoặc nội dung nên chưa được lưu.":(saved?"Đã lưu "+saved+" mục.":"Chưa có gì để lưu.");
+ renderList()};
+$("cancel").onclick=()=>{resetForm();renderList()};
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=async e=>{let skipped=0;const cd=/\.(js|ts|tsx|jsx|java|py|cs|php|sql|html|css|xml|ya?ml|json)$/i;
+ for(const f of e.target.files){if(f.size>400000){skipped++;continue}
+  try{const t=await f.text();if(t.includes("\u0000")){skipped++;continue}
+   const ds=$("drafts");if(ds.children.length===1&&!ds.querySelector(".dn").value.trim()&&!ds.querySelector(".dc").value.trim())ds.textContent="";
+   addDraft({type:cd.test(f.name)?"Codebase":/\.feature$/i.test(f.name)?"Test case":"Khác",name:f.name,content:t})}catch(err){skipped++}}
+ e.target.value="";$("formWarn").textContent=(skipped?"Bỏ qua "+skipped+" file (quá 400 KB hoặc không phải văn bản). ":"")+"Hãy kiểm tra loại của từng dòng rồi bấm Lưu tất cả."};
+const TKEY="onb-types-v1",DEF=["Codebase","Test case","Hướng dẫn sử dụng","Trang test tham khảo","Tài liệu nghiệp vụ","Ticket / bug cũ","Khác"];
+let types=DEF.slice();
+try{const t=JSON.parse(localStorage.getItem(TKEY)||"null");if(Array.isArray(t)&&t.length)types=t}catch(e){}
+items.forEach(it=>{if(!types.includes(it.type))types.push(it.type)});
+function saveTypes(){try{localStorage.setItem(TKEY,JSON.stringify(types))}catch(e){}}
+function renderCustom(){const b=$("customTypes");b.textContent="";const c=types.filter(t=>!DEF.includes(t));if(!c.length){b.hidden=true;return}b.hidden=false;
+ c.forEach(t=>{const sp=document.createElement("span");sp.className="tchip";sp.textContent=t;const x=document.createElement("button");x.textContent="×";x.title="Xóa loại này";
+  x.onclick=()=>{if(items.some(i=>i.type===t)){$("formWarn").textContent="Loại “"+t+"” đang được dùng, hãy xóa hoặc đổi loại của các mục trước.";return}types=types.filter(y=>y!==t);saveTypes();renderTypes()};sp.appendChild(x);b.appendChild(sp)})}
+function renderTypes(){document.querySelectorAll("#drafts .dt").forEach(s=>fillSel(s,s.value));renderCustom()}
+$("addType").onclick=()=>{const v=$("newType").value.trim();if(!v)return;if(!types.includes(v)){types.push(v);saveTypes()}$("newType").value="";renderTypes()};
+$("newType").onkeydown=e=>{if(e.key==="Enter")$("addType").click()};
+
+const OUT={
+ workflow:{l:"Workflow",f:"XMind",kind:"tree",file:"workflow",p:"Dựng WORKFLOW nghiệp vụ. Nút gốc là hệ thống. Cấp 1 là các luồng nghiệp vụ chính. Cấp 2 là các bước theo đúng thứ tự (đánh số “1.”, “2.”…, ghi rõ vai trò thực hiện). Cấp 3 là nhánh điều kiện, ngoại lệ, lỗi của bước đó."},
+ stories:{l:"User story",f:"XMind",kind:"tree",file:"user-story",p:"Dựng USER STORY. Nút gốc là hệ thống. Cấp 1 là module/epic. Cấp 2 là user story dạng “Là <vai trò>, tôi muốn <việc> để <lợi ích>”. Cấp 3 là acceptance criteria dạng ngắn gọn (Given/When/Then rút gọn)."},
+ states:{l:"Sơ đồ trạng thái (state diagram)",f:"XMind",kind:"tree",file:"state-diagram",p:"Dựng STATE DIAGRAM dưới dạng cây. Nút gốc là hệ thống. Cấp 1 là từng đối tượng có vòng đời (ví dụ hồ sơ, tài liệu, đơn). Cấp 2 là từng trạng thái (đánh dấu “(khởi tạo)” hoặc “(kết thúc)” nếu có). Cấp 3 là chuyển trạng thái dạng “Sự kiện [điều kiện] → Trạng thái đích”, ghi rõ vai trò kích hoạt."},
+ functions:{l:"Function list",f:"Excel",kind:"table",file:"function-list",p:"Lập FUNCTION LIST: mỗi dòng là một chức năng. Module đặt tên nhất quán.",cols:[["module","Module"],["id","Mã"],["name","Tên chức năng"],["description","Mô tả"],["actor","Vai trò"],["screen","Màn hình"],["rules","Business rule chính"],["source","Nguồn"],["basis","Căn cứ"]]},
+ screens:{l:"Screen list",f:"Excel",kind:"table",file:"screen-list",p:"Lập SCREEN LIST: mỗi dòng là một màn hình/popup/trang. Mã màn hình dạng SCR-001.",cols:[["id","Mã"],["name","Tên màn hình"],["module","Module"],["description","Mô tả"],["fields","Các trường chính"],["actions","Nút/hành động"],["roles","Vai trò truy cập"],["source","Nguồn"],["basis","Căn cứ"]]}
+};
+const chips=$("chips");
+Object.entries(OUT).forEach(([k,v])=>{
+ const lb=document.createElement("label"),r=document.createElement("input");r.type="checkbox";r.value=k;r.checked=true;lb.classList.add("on");
+ lb.append(r,document.createTextNode(v.l+" ("+v.f+")"));r.onchange=()=>lb.classList.toggle("on",r.checked);chips.appendChild(lb)});
+
+const RULES="Bạn là senior BA/QA đang giúp một tester mới tiếp cận dự án không có tài liệu và không có người bàn giao. Viết bằng tiếng Việt.\nNguyên tắc: chỉ dựa trên các nguồn bên dưới, không bịa. Thiếu thông tin thì không tự điền mà đưa vào danh sách câu hỏi cần xác nhận. Nếu nguồn chỉ là URL không kèm mô tả thì nói rõ không truy cập được URL đó.\n";
+function srcText(){const total=items.reduce((a,x)=>a+x.content.length,0),trunc=total>CAP,per=trunc?Math.floor(CAP/items.length):Infinity;
+ return{trunc,src:items.map((x,n)=>{let c=x.content;if(c.length>per)c=c.slice(0,per)+"\n[...đã cắt bớt...]";return "### Nguồn "+(n+1)+" ["+x.type+"] "+x.name+"\n"+c}).join("\n\n")}}
+function promptFor(key,src,extra){const o=OUT[key];let shape;
+ if(o.kind==="tree")shape='Chỉ trả về JSON, không giải thích: {"tree":{"title":"...","children":[{"title":"...","children":[]}]},"questions":["câu hỏi cần xác nhận"]}. Mỗi title ngắn (dưới 100 ký tự), tối đa 4 cấp, tối đa khoảng 80 nút. Thêm tiền tố “[?] ” cho nút là suy luận chưa được xác nhận.';
+ else shape='Chỉ trả về JSON, không giải thích: {"items":[{'+o.cols.map(c=>'"'+c[0]+'":"..."').join(",")+'}],"questions":["câu hỏi cần xác nhận"]}. Mọi giá trị là chuỗi, trường basis chỉ nhận “Có trong nguồn” hoặc “Suy luận”, trường source ghi tên nguồn. Tối đa khoảng 60 dòng, ưu tiên mục quan trọng.';
+ return RULES+"\nNHIỆM VỤ: "+o.p+(extra?"\nYêu cầu bổ sung: "+extra:"")+"\n\n"+shape+"\n\n=== THÔNG TIN ĐẦU VÀO ===\n"+src}
+
+function treeEl(n){const li=document.createElement("li");li.textContent=String(n.title||"");if(Array.isArray(n.children)&&n.children.length){const ul=document.createElement("ul");n.children.forEach(c=>ul.appendChild(treeEl(c)));li.appendChild(ul)}return li}
+function btn(txt,fn){const b=document.createElement("button");b.textContent=txt;b.onclick=fn;return b}
+async function save(name,data){if(!dls){$("status").textContent="Tải về chưa khả dụng trong phiên này.";return}try{await dls.save({filename:name,data});$("status").textContent=""}catch(e){$("status").textContent=e&&e.code==="declined"?"Bạn đã hủy lưu file.":"Không lưu được file: "+((e&&e.message)||"")}}
+async function xmindBlob(tree){if(typeof JSZip==="undefined")throw new Error("Thiếu thư viện nén");const uid=()=>"id"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+ const t=n=>{const o={id:uid(),class:"topic",title:String(n.title||"")};if(Array.isArray(n.children)&&n.children.length)o.children={attached:n.children.map(t)};return o};
+ const z=new JSZip();z.file("content.json",JSON.stringify([{id:uid(),class:"sheet",title:String(tree.title||"Sheet 1"),rootTopic:t(tree)}]));
+ z.file("metadata.json",JSON.stringify({creator:{name:"Onboarding Assistant",version:"1.0"}}));z.file("manifest.json",JSON.stringify({"file-entries":{"content.json":{},"metadata.json":{}}}));
+ return z.generateAsync({type:"blob",mimeType:"application/zip"})}
+function outline(n,d){return "  ".repeat(d)+"- "+String(n.title||"")+"\n"+(Array.isArray(n.children)?n.children.map(c=>outline(c,d+1)).join(""):"")}
+function xlsxBlob(o,rows,qs){if(typeof XLSX==="undefined")throw new Error("Thiếu thư viện Excel");
+ const aoa=[o.cols.map(c=>c[1])].concat(rows.map(r=>o.cols.map(c=>String(r[c[0]]==null?"":r[c[0]]))));
+ const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!cols"]=o.cols.map(c=>({wch:["description","rules","fields","actions"].includes(c[0])?48:c[0]==="id"?10:22}));
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,o.l.slice(0,28));
+ if(qs.length){const w2=XLSX.utils.aoa_to_sheet([["Câu hỏi cần xác nhận"]].concat(qs.map(q=>[q])));w2["!cols"]=[{wch:100}];XLSX.utils.book_append_sheet(wb,w2,"Cần xác nhận")}
+ return new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/octet-stream"})}
+
+function makeCard(key){const o=OUT[key],el=document.createElement("div");el.className="card";
+ const h=document.createElement("h3");h.textContent=o.l+" ("+o.f+")";const st=document.createElement("div");st.className="status";st.textContent="Đang tạo…";
+ const body=document.createElement("div"),act=document.createElement("div");act.className="row";el.append(h,st,body,act);return{el,st,body,act}}
+function fill(card,key,r){const o=OUT[key],qs=Array.isArray(r&&r.questions)?r.questions.map(String):[];card.st.textContent="";
+ if(o.kind==="tree"){const tree=r&&r.tree;if(!tree||!tree.title)throw{code:"invalid_json"};
+  const d=document.createElement("div");d.className="tree";const ul=document.createElement("ul");ul.appendChild(treeEl(tree));d.appendChild(ul);card.body.appendChild(d);
+  card.act.append(btn("Tải XMind (.xmind)",async()=>{try{await save(o.file+".xmind",await xmindBlob(tree))}catch(e){$("status").textContent="Không tạo được file: "+e.message}}),
+   btn("Tải outline (.md)",()=>save(o.file+".md","# "+tree.title+"\n\n"+(tree.children||[]).map(c=>outline(c,0)).join(""))))}
+ else{const rows=Array.isArray(r&&r.items)?r.items:null;if(!rows||!rows.length)throw{code:"invalid_json"};
+  const w=document.createElement("div");w.className="tw";const t=document.createElement("table"),hr=t.insertRow();
+  o.cols.forEach(c=>{const th=document.createElement("th");th.textContent=c[1];hr.appendChild(th)});
+  rows.forEach(x=>{const tr=t.insertRow();o.cols.forEach(c=>{tr.insertCell().textContent=String(x[c[0]]==null?"":x[c[0]])})});w.appendChild(t);card.body.appendChild(w);
+  const n=document.createElement("div");n.className="status";n.textContent=rows.length+" dòng";card.body.appendChild(n);
+  card.act.append(btn("Tải Excel (.xlsx)",async()=>{try{await save(o.file+".xlsx",xlsxBlob(o,rows,qs))}catch(e){$("status").textContent="Không tạo được file: "+e.message}}))}
+ if(qs.length){const q=document.createElement("div");q.className="hint";q.textContent="Câu hỏi cần xác nhận:";const ol=document.createElement("ol");qs.forEach(x=>{const li=document.createElement("li");li.textContent=x;ol.appendChild(li)});card.body.append(q,ol)}}
+
+$("go").onclick=async()=>{
+ $("goWarn").textContent="";
+ const keys=[...chips.querySelectorAll("input:checked")].map(x=>x.value);
+ if(!items.length){$("goWarn").textContent="Hãy thêm thông tin đầu vào trước.";return}
+ if(!keys.length){$("goWarn").textContent="Hãy chọn ít nhất một tài liệu cần tạo.";return}
+ if(!sample){$("goWarn").textContent="Tính năng AI chưa sẵn sàng trong phiên này. Hãy mở trang qua claude.ai và đăng nhập.";return}
+ const {src,trunc}=srcText(),extra=$("extra").value.trim();
+ if(trunc)$("goWarn").textContent="Tổng nội dung quá dài nên mỗi nguồn đã bị cắt bớt khi gửi cho AI.";
+ ctl=new AbortController();$("go").disabled=true;$("stop").hidden=false;const box=$("results");box.textContent="";
+ try{for(const key of keys){if(ctl.signal.aborted)break;const card=makeCard(key);box.appendChild(card.el);
+  $("status").textContent="Đang tạo: "+OUT[key].l+"…";
+  try{fill(card,key,await sample.json(promptFor(key,src,extra),{signal:ctl.signal,modelTier:"complex",cache:false}))}
+  catch(err){const c=err&&err.code;if(ctl.signal.aborted||(err&&err.name==="AbortError")){card.st.textContent="Đã dừng.";break}
+   card.st.textContent=c==="invalid_json"?"AI trả về chưa đúng định dạng hoặc quá dài. Hãy thử lại, hoặc giảm số nguồn/thu hẹp yêu cầu.":c==="bad_key"?"API key không hợp lệ hoặc đã bị thu hồi.":c==="not_granted"?"Bạn chưa cấp quyền gọi AI cho trang này.":c==="rate_limited"?"Đã chạm giới hạn lượt gọi, hãy thử lại sau.":"Có lỗi khi gọi AI: "+((err&&err.message)||"không rõ");
+   if(["not_granted","rate_limited","no_key","bad_key"].includes(c))break}}
+  $("status").textContent="Xong."}
+ finally{$("go").disabled=false;$("stop").hidden=true;ctl=null}};
+$("stop").onclick=()=>{if(ctl)ctl.abort()};
+renderCustom();addDraft();renderList();
+try{const k=localStorage.getItem("onb-key");if(k){$("apiKey").value=k;$("remember").checked=true}const m=localStorage.getItem("onb-model");if(m)$("model").value=m}catch(e){}
+async function callApi(prompt,signal){
+ const key=$("apiKey").value.trim(),model=$("model").value.trim()||"claude-sonnet-5-5";
+ if(!key)throw{code:"no_key",message:"Hãy nhập API key ở phần 2."};
+ try{if($("remember").checked){localStorage.setItem("onb-key",key);localStorage.setItem("onb-model",model)}else{localStorage.removeItem("onb-key")}}catch(e){}
+ let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal,headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model,max_tokens:8000,messages:[{role:"user",content:prompt}]})})}catch(e){if(e&&e.name==="AbortError")throw e;throw{code:"network",message:"Không kết nối được tới Anthropic API."}}
+ const j=await r.json().catch(()=>null);
+ if(!r.ok){throw{code:r.status===401?"bad_key":r.status===429?"rate_limited":"api",message:(j&&j.error&&j.error.message)||("HTTP "+r.status)}}
+ const t=(j.content||[]).map(c=>c.text||"").join(""),a=t.indexOf("{"),b=t.lastIndexOf("}");
+ if(j.stop_reason==="max_tokens"||a<0||b<a)throw{code:"invalid_json",text:t};
+ try{return JSON.parse(t.slice(a,b+1))}catch(e){throw{code:"invalid_json",text:t}}}
+sample={json:(p,o)=>callApi(p,o&&o.signal)};
+dls={save:async({filename,data})=>{const bl=data instanceof Blob?data:new Blob([data],{type:"text/plain;charset=utf-8"});const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
+
+</script>
+</body>
+</html>
